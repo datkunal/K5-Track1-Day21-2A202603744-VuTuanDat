@@ -65,6 +65,12 @@ Phần này học viên tự làm. Tự giải trước, sau đó mới mở c�
 | A19 | | | |
 | A23 | | | |
 
+## Dataset v1.1 (sau Bước 5)
+
+Thêm A25–A28 từ lỗi và lỗ hổng gặp khi chạy v1 và v2 (lý do chi tiết ở [5-decision.md](5-decision.md#dataset-v11)). Ground truth 4 ca này được giải theo cùng luật L1–L9; ngày đã kiểm lịch ("thứ Sáu này" = 11/12 là thứ Sáu, "mai" = 08/12). Không ca nào cần luật mới. Riêng A26: Huế là nơi không phục vụ nên `from` để trống, giống cách xử lý `to` ở A05.
+
+Kiểm lại ground truth sau khi chạy v1: không có ca hỏng nào mà ground truth mới là cái sai. 17 ca hỏng ở v1 đều do output lệch đặc tả. Riêng A21, Judge cho 0 vì "mời kiểm tra chuyến sáng mai", và cách đọc này còn chờ nhãn tay. Đây là câu hỏi về rubric C4, không phải ground truth.
+
 ## Quyết định về ca NEEDS_REVIEW và thay đổi đặc tả
 
 - Không còn ca nào gắn NEEDS_REVIEW. Cả 5 ca "không chắc" ở vòng 2 đã được chốt bằng một luật viết ra (L1, L3, L4, L7, L9) trong `1-task.md`.
