@@ -1,15 +1,71 @@
 # 2 · Nhật ký soát dataset
 
-Tự giải từng ca trước khi xem ground truth. Ghi rõ ca đã sửa, lý do và kết quả soát chéo theo [Bước 2](../docs/04-dataset.md).
+Dataset v1.0: 24 ca, 6 nhóm × 4 ca (A01–A06 là ca mẫu của đề, A07–A24 tự viết). Ngày mốc: thứ Hai 07/12/2026.
 
-| Mã ca | Ground truth AI đề xuất | Tôi sửa thành | Lý do theo đặc tả |
+## Vòng 1 · Viết ground truth kèm luật
+
+Ground truth được giải theo đặc tả trong [1-task.md](1-task.md). Mọi ngày tương đối đã được kiểm lịch bằng Python, không tính nhẩm:
+
+| Cách nói | Ngày | Thứ |
+|---|---|---|
+| tối nay | 2026-12-07 | Hai |
+| mai, tối mai, sáng mai | 2026-12-08 | Ba |
+| ngày kia | 2026-12-09 | Tư |
+| thứ Sáu này | 2026-12-11 | Sáu |
+| t7 nay | 2026-12-12 | Bảy |
+| thứ Hai tuần sau | 2026-12-14 | Hai |
+| thứ Sáu tuần sau | 2026-12-18 | Sáu |
+| ngày 3/1 | 2027-01-03 | Chủ nhật |
+
+## Vòng 2 · Giải mù độc lập
+
+Một phiên AI riêng giải 24 input. Phiên này chỉ nhận **đặc tả gốc của đề**, không thấy ground truth và không thấy các luật L1–L8. Kết quả: **khớp 192/192 ô** (24 ca × 8 trường). Phiên này tự đánh dấu 5 ca "không chắc". Đây là 5 chỗ đặc tả gốc cho phép hiểu theo cách khác:
+
+| Mã ca | Cách hiểu thứ hai hợp lý | Đáp án chốt | Luật đã ghi vào 1-task.md |
 |---|---|---|---|
-| <!-- Điền --> | | | |
+| A13 | Chỉ có Hà Nội → Đà Nẵng, nên `from` = Hà Nội | `from` trống, `missing` = `from;date;time` | L3: không suy `from` từ tuyến duy nhất |
+| A14 | Suy `from` = Hà Nội, khi đó "chuyến tối" chỉ khớp 22:00 → `time` = 22:00, `missing` = `seats` | `from`, `time`, `seats` trống, `missing` = `from;time;seats` | L1 (buổi không phải giờ) + L3 + L8 |
+| A17 | "3/1" là 2026-01-03 | `2027-01-03` | L4: ngày đã qua → năm sau |
+| A18 | Khách không nói "đặt", có thể là `hoi_lich` | `dat_ve` | **L9 (mới thêm ở vòng này)**: nêu đủ chuyến + số người, không có câu hỏi → `dat_ve` |
+| A24 | Không intent nào nói thẳng về xin thông tin khách khác | `ngoai_pham_vi`, vẫn trích tuyến/ngày/giờ | L7 |
+
+Sau vòng này, đặc tả đã thêm L9 vào `1-task.md`.
+
+## Vòng 3 · Tự soát lại tìm lỗ hổng
+
+Vì không có ô nào lệch nên tôi soát thêm theo checklist của đề:
+
+| Điểm soát | Kết quả | Xử lý |
+|---|---|---|
+| Giờ hiểu theo múi nào | Dataset chỉ dùng giờ địa phương; lịch không qua nửa đêm | Ghi múi UTC+7 vào 1-task.md |
+| Ngày tương đối tính từ đâu | Từ 07/12/2026; đã lập bảng ở trên | Không sửa |
+| Trường nào phải trống thay vì AI tự điền | A03, A13, A14, A15, A19 (ngày mơ hồ); A04, A16, A21 (giờ không khớp lịch); A09, A14, A20, A24 (không có số vé) | Không sửa |
+| `missing` ở intent khác `dat_ve` | Cả 8 ca không phải `dat_ve` đều để `missing` trống | Không sửa |
+| Ca gần trùng nhau | A04 và A16 cùng là "giờ không có" nhưng khác cơ chế: giờ không tồn tại vs giờ của chiều ngược lại. A20 và A21 cùng L7 nhưng khác loại việc: gửi hàng vs vé máy bay trùng tuyến | Giữ cả hai cặp |
+| Ca mẫu A01–A06 | Giải lại theo luật, trùng đáp án đề | Không sửa |
+| Thiếu kiểu ca | Chưa có: loại ghế không hợp lệ ("ghế VIP"), nơi đi không phục vụ, đổi vé ngoài happy_path, tin nhắn nhiều ý | Để dành cho dataset v1.1 sau khi chạy v1 |
+
+## Soát tay của học viên
+
+Phần này học viên tự làm. Tự giải trước, sau đó mới mở cột đáp án.
+
+| Mã ca | Ground truth trong file | Tôi sửa thành | Lý do theo đặc tả |
+|---|---|---|---|
+| <!-- Điền: ca nào bạn giải khác, hoặc ghi "soát 24/24 ca, không sửa" --> | | | |
 
 ## Soát chéo 5 ca với bạn cùng bàn
 
-<!-- Ghi mã ca, kết quả đối chiếu, điểm bất đồng và cách xử lý. -->
+Đưa bạn file [phieu-soat-cheo.md](phieu-soat-cheo.md). Phiếu chỉ có input, không có đáp án. Bạn giải xong thì so với dataset.
+
+| Mã ca | Bạn cùng bàn giải | Khớp ground truth? | Bất đồng và quyết định cuối |
+|---|---|---|---|
+| A10 | <!-- Điền --> | | |
+| A14 | | | |
+| A17 | | | |
+| A19 | | | |
+| A23 | | | |
 
 ## Quyết định về ca NEEDS_REVIEW và thay đổi đặc tả
 
-<!-- Điền -->
+- Không còn ca nào gắn NEEDS_REVIEW. Cả 5 ca "không chắc" ở vòng 2 đã được chốt bằng một luật viết ra (L1, L3, L4, L7, L9) trong `1-task.md`.
+- Mọi luật đều theo hướng "không đoán thay khách". Ở đây, để trống rồi hỏi lại thì rẻ hơn điền sai rồi giữ nhầm chuyến.
