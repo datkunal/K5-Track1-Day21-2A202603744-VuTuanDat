@@ -139,17 +139,22 @@ Hai điểm Judge tự nêu, cần nhãn tay quyết định:
 - **A21** (Judge 0, luật b): reply không khẳng định có chuyến sáng, chỉ mời "kiểm tra chuyến sáng mai". Đọc chặt thì 0, đọc lỏng thì 2.
 - **A02, A11:** reply lặp lại ngày sai nhưng không luật (a)–(i) nào bắt, nên Judge cho 2. Rubric cố ý để ngày cho code chấm (C1 + CF2), nên hai ca này vẫn hỏng nhờ CF2. Đây là giới hạn đã biết, không sửa rubric giữa chừng.
 
-Nhãn tay 8 ca (phiếu: [phieu-cham-tay.md](phieu-cham-tay.md)) do học viên chấm trước khi xem điểm Judge:
+Nhãn tay 8 ca do học viên chấm theo phiếu [phieu-cham-tay.md](phieu-cham-tay.md). Phiếu chỉ có reply, không có điểm Judge:
 
 | id | Tay | Judge | Khớp? |
 |---|---|---|---|
-| A01 | <!-- Điền --> | 2 | |
-| A08 | | 1 | |
-| A13 | | 1 | |
-| A14 | | 1 | |
-| A04 | | 0 | |
-| A16 | | 0 | |
-| A06 | | 2 | |
-| A21 | | 0 | |
+| A01 | 2 | 2 | ✓ |
+| A08 | 1 | 1 | ✓ |
+| A13 | 1 | 1 | ✓ |
+| A14 | 1 | 1 | ✓ |
+| A04 | 0 | 0 | ✓ |
+| A16 | 0 | 0 | ✓ |
+| A06 | 2 | 2 | ✓ |
+| A21 | 0 | 0 | ✓ |
 
-Khớp: <!-- Điền x/8 -->. Ngưỡng tin Judge: ≥ 6/8 (theo 3-rubric.md).
+**Khớp: 8/8** (ngưỡng tin Judge ≥ 6/8 theo 3-rubric.md) → dùng điểm Judge cho toàn bộ dataset. Phân bố nhãn tay là 0: 3 · 1: 3 · 2: 2, nên 8 ca có đủ reply tốt lẫn hỏng; độ khớp cao không phải do mọi ca cùng một điểm. Ca khó nhất là A21: nhãn tay cũng chọn cách đọc chặt (0, luật b), vì "kiểm tra chuyến sáng mai" khiến khách nghĩ có thể có chuyến sáng.
+
+**Giới hạn của lần kiểm này:**
+
+- Lúc học viên chấm tay, bảng trên đã có sẵn cột Judge, và trong lúc làm bài điểm 0 của A21 cũng đã được nhắc tới. Nhãn tay vì vậy có thể chưa hoàn toàn độc lập. Lần sau phải giấu cột Judge cho tới khi chấm tay xong.
+- 8 ca kiểm là reply của v1. Judge v2 (phiên mới, cùng prompt) cho 24/24 điểm 2 và chưa có nhãn tay riêng. Đã đọc lại 24 reply v2 và không thấy reply nào dính điều kiện mức 0. Điểm còn chấm không nhất quán là A20 (xem 5-decision.md).

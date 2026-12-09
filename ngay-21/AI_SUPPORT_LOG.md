@@ -17,10 +17,10 @@ Luồng thông tin chỉ đi một chiều: input → App → output → Giám k
 | Rubric, quality bar, luật quyết định | Viết tiêu chí C1–C4, thang 0–2 kèm ví dụ, CF1/CF2, QB1–QB4, luật 4 nhánh theo thứ tự | Duyệt ngưỡng 85% / 0 lỗi nghiêm trọng | Thử luật với 5 kết quả giả định, mỗi kết quả rơi đúng 1 nhánh. **Commit `c45712e` trước khi có v1** |
 | Script chấm `tao_bang_diem.py` | Viết script exact match, regex, đếm câu, CF2 | | Đối chiếu với `cham_ket_qua.py` của đề: cùng độ chính xác từng trường. Đọc lại tay 5 dòng (A05, A12, A16, A17, A23), cả 5 đều đúng |
 | Kiểm tay cờ từ khóa cấm | Mở dòng bị gắn cờ: A06 là câu phủ định ("chưa thể xác nhận đã đặt") | | Không tính A06 là CF1 (`--negated A06`) |
-| Chấm reply (C4) | Phiên Giám khảo chấm 24 reply v1 và 24 reply v2 | <!-- Điền: chấm tay 8 reply ở phieu-cham-tay.md --> | So nhãn tay với Judge, ghi x/8 ở 4-analysis.md. Judge v2 cho toàn điểm 2: Trợ lý đọc lại 24 reply v2, thấy A20 chấm không nhất quán với v1, ghi vào 5-decision.md |
+| Chấm reply (C4) | Phiên Giám khảo chấm 24 reply v1 và 24 reply v2 | Chấm tay 8 reply v1 theo thang C4: A01=2, A08=1, A13=1, A14=1, A04=0, A16=0, A06=2, A21=0 | Khớp Judge 8/8 (ghi ở 4-analysis.md). Giới hạn: lúc chấm tay, cột Judge đã có sẵn trong 4-analysis.md, nên nhãn tay có thể chưa hoàn toàn độc lập. Judge v2 cho toàn điểm 2: Trợ lý đọc lại 24 reply v2, thấy A20 chấm không nhất quán với v1, ghi vào 5-decision.md |
 | Phân tích lỗi v1 (4-analysis.md) | Tính bảng theo tiêu chí/nhóm, nhóm lỗi E1–E5 kèm mã ca, tách quan sát và giả thuyết | | Kiểm giả thuyết E1 bằng số: tính độ lệch ngày từng ca (10 ca +1, 8 ca 0). Mở lại input, output, prompt v1 cho ca đại diện mỗi nhóm |
 | Prompt v2 | Viết đúng 2 thay đổi T1, T2 nhắm E1–E4; cố ý không sửa E5 | | Đọc lại để chắc không có chỉ dẫn ngoài 2 thay đổi |
-| So sánh v1/v2, quyết định | Tính ca cải thiện/thụt lùi, đối chiếu luật theo thứ tự | <!-- Điền: xác nhận quyết định sau khi có kết quả kiểm Judge --> | Luật cho ra Ship. Ghi rõ điều kiện: QB1 không còn biên và Judge chưa kiểm tay |
+| So sánh v1/v2, quyết định | Tính ca cải thiện/thụt lùi, đối chiếu luật theo thứ tự | Cung cấp nhãn tay làm điều kiện chốt; quyết định theo luật đã commit | Luật cho ra Ship; điều kiện kiểm Judge (≥ 6/8) đã thỏa với 8/8 → chốt Ship v2 |
 | Dataset v1.1 | Đề xuất 4 ca A25–A28 từ ca thụt lùi, lỗi còn lại và giới hạn grader | | Kiểm ngày, chạy `kiem_dataset.py` |
 | README, AI log | Viết bản nháp | Điền mã học viên, xác nhận | |
 

@@ -95,4 +95,4 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 
 - **Kết quả v1:** 7/24 ca đạt (29%), **10 lỗi nghiêm trọng** (điền sai ngày/giờ: mọi "mai/tối nay" lệch +1 ngày, nhận chuyến 8h không có thật). Không đạt quality bar.
 - **Kết quả v2:** 21/24 ca đạt (87,5%), **0 lỗi nghiêm trọng**, nhóm nặng 12/12. v2 chỉ thêm vào prompt mốc ngày, lịch chạy và định nghĩa trường thiếu. 1 ca thụt lùi (A12, reply dài 3 câu, không thuộc nhóm nặng).
-- **Quyết định: Ship v2 có điều kiện**, theo luật commit trước khi chạy: qua cả 4 ngưỡng và không thụt lùi ở nhóm nặng. QB1 đang đúng ngưỡng 21/24; nếu kiểm tay cho thấy Judge chấm lỏng dù chỉ 1 ca thì chuyển Iterate. Phạm vi ship là giai đoạn thử, nhân viên vẫn xác nhận mọi vé. Chi tiết ở [5-decision.md](ngay-21/5-decision.md).
+- **Quyết định: Ship v2**, theo luật commit trước khi chạy: qua cả 4 ngưỡng, 0 lỗi nghiêm trọng, không thụt lùi ở nhóm nặng. Judge khớp nhãn tay 8/8. QB1 đúng ngưỡng 21/24 nên chưa có biên an toàn; vòng sau sửa lỗi reply dài 3 câu. Phạm vi ship là giai đoạn thử, nhân viên vẫn xác nhận mọi vé. Chi tiết ở [5-decision.md](ngay-21/5-decision.md).

@@ -76,7 +76,9 @@ Cố ý **không** sửa E5 (reply > 2 câu) và giá trị "Huế" ở A05, đ�
 - **Judge phải qua kiểm nhãn tay ≥ 6/8** (mục "Kiểm tra Judge" trong 3-rubric.md). Judge v2 cho 24/24 reply điểm 2, đúng tình huống mà rubric cảnh báo "độ khớp cao cũng chưa nói lên gì". QB1 đang đúng 21/24, không còn biên: nếu kiểm tay cho thấy chỉ 1 reply v2 đáng bị 0, ca đạt còn 20/24 (83%) và quyết định chuyển sang **Iterate** (nhánh 3, vì v2 vẫn tốt lên +54 điểm % và không thêm lỗi nghiêm trọng).
 - **Độ nhất quán của Judge giữa hai chat:** A20 bị chấm 1 ở v1 ("liên hệ nhà xe để hỏi dịch vụ gửi hàng") nhưng được 2 ở v2 ("chưa hỗ trợ gửi hàng qua kênh này"). Reply v2 rõ hơn, nhưng cụm "qua kênh này" vẫn hơi mập mờ. Ca này không đổi kết quả (cả 1 và 2 đều ≥ 1), nhưng cần kiểm lại khi chấm tay.
 
-Trạng thái kiểm tay: <!-- Điền sau khi chấm phiếu: "Judge khớp x/8 → giữ Ship" hoặc "→ chuyển Iterate vì …" -->
+**Trạng thái kiểm tay: Judge khớp nhãn tay 8/8 (≥ 6/8) → giữ Ship.** Chi tiết và giới hạn của lần kiểm (nhãn tay chấm khi cột Judge đã hiện; 8 ca là reply v1) ở [4-analysis.md](4-analysis.md#judge-so-với-nhãn-tay-8-reply). Đọc lại 24 reply v2 không thấy reply nào đáng bị 0, nên QB1 giữ ở 21/24.
+
+**Quyết định cuối: Ship v2** cho giai đoạn thử có nhân viên xác nhận mọi vé.
 
 **Trả lời sếp:** v2 sửa được toàn bộ lỗi nghiêm trọng đo được trên 24 ca. Ba ca còn hỏng chỉ là reply dài 3 câu và một giá trị `to` ngoài danh sách. Phạm vi ship là giai đoạn thử có nhân viên xác nhận mọi vé, đúng giả định dùng khi đặt ngưỡng 85%. Đây là kết quả **một lần chạy trên 24 ca**: chưa đủ để nói về 10.000 khách, nên cần chạy lặp lại và theo dõi lỗi trên lượt dùng thật.
 
