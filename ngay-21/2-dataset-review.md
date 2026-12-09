@@ -49,21 +49,13 @@ Vì không có ô nào lệch nên tôi soát thêm theo checklist của đề:
 
 Phần này học viên tự làm. Tự giải trước, sau đó mới mở cột đáp án.
 
-| Mã ca | Ground truth trong file | Tôi sửa thành | Lý do theo đặc tả |
-|---|---|---|---|
-| <!-- Điền: ca nào bạn giải khác, hoặc ghi "soát 24/24 ca, không sửa" --> | | | |
+**Kết quả: soát 24/24 ca, tự giải khớp ground truth ở cả 24 ca, không sửa ca nào.** Kết quả này trùng với vòng 2 (giải mù độc lập khớp 192/192 ô). Một lưu ý: lúc học viên soát, file đã có sẵn ground truth và các luật L1–L9 nên lần soát này không hoàn toàn mù như vòng 2.
 
 ## Soát chéo 5 ca với bạn cùng bàn
 
-Đưa bạn file [phieu-soat-cheo.md](phieu-soat-cheo.md). Phiếu chỉ có input, không có đáp án. Bạn giải xong thì so với dataset.
+**Chưa soát chéo được.** Bài làm ngoài giờ học, không có bạn cùng bàn để đổi ca. Phiếu [phieu-soat-cheo.md](phieu-soat-cheo.md) (5 ca A10, A14, A17, A19, A23, chỉ có input) vẫn để sẵn để soát khi có người.
 
-| Mã ca | Bạn cùng bàn giải | Khớp ground truth? | Bất đồng và quyết định cuối |
-|---|---|---|---|
-| A10 | <!-- Điền --> | | |
-| A14 | | | |
-| A17 | | | |
-| A19 | | | |
-| A23 | | | |
+Phần thay thế đã làm, **không** tính là soát chéo với người: vòng 2 ở trên, một phiên AI riêng giải mù cả 24 ca chỉ từ đặc tả gốc. Cách này bắt được chỗ đặc tả hở (5 ca "không chắc"), nhưng không thay được góc nhìn của một người khác, nên mục soát chéo vẫn ghi là chưa đạt.
 
 ## Dataset v1.1 (sau Bước 5)
 

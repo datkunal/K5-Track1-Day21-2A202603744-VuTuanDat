@@ -11,8 +11,8 @@ Luồng thông tin chỉ đi một chiều: input → App → output → Giám k
 |---|---|---|---|
 | Chọn bài, cách chạy App/Judge | Đề xuất các phương án | Chọn bài A; chọn chạy App/Judge bằng phiên AI tách biệt; quyết định tự chấm tay và soát chéo | Ghi lựa chọn trong README |
 | Định nghĩa task (1-task.md) | Viết bảng input/output, ràng buộc, 8 ca biên, luật L1–L9 | Duyệt | Luật L9 thêm sau khi giải mù phát hiện A18 có hai cách hiểu |
-| Sinh 24 ca và ground truth | Viết 18 ca mới (A07–A24) cạnh 6 ca mẫu; giải ground truth | <!-- Điền: kết quả tự soát 24 ca --> | Tính ngày bằng Python, không tính nhẩm. Một phiên AI khác giải mù 24 ca chỉ từ đặc tả gốc: khớp 192/192 ô, đánh dấu 5 ca "không chắc", 5 ca này được chốt bằng luật viết ra. Tự soát vòng 3 tìm thiếu kiểu ca → dùng cho v1.1 |
-| Soát chéo 5 ca | Soạn phiếu chỉ có input (`phieu-soat-cheo.md`) | <!-- Điền: bạn cùng bàn giải, ghi bất đồng --> | Ghi ở 2-dataset-review.md |
+| Sinh 24 ca và ground truth | Viết 18 ca mới (A07–A24) cạnh 6 ca mẫu; giải ground truth | Tự soát 24/24 ca: khớp hết, không sửa | Tính ngày bằng Python, không tính nhẩm. Một phiên AI khác giải mù 24 ca chỉ từ đặc tả gốc: khớp 192/192 ô, đánh dấu 5 ca "không chắc", 5 ca này được chốt bằng luật viết ra. Tự soát vòng 3 tìm thiếu kiểu ca → dùng cho v1.1 |
+| Soát chéo 5 ca | Soạn phiếu chỉ có input (`phieu-soat-cheo.md`) | Không có bạn cùng bàn (làm ngoài giờ học) → **chưa soát chéo** | Ghi trung thực ở 2-dataset-review.md; giải mù bằng AI không được tính thay soát chéo |
 | Vibe check | Phiên App chạy 5 ca; Trợ lý ghi 3 kiểu hỏng | | Kiểu hỏng nào cũng có tiêu chí đo tương ứng trong rubric |
 | Rubric, quality bar, luật quyết định | Viết tiêu chí C1–C4, thang 0–2 kèm ví dụ, CF1/CF2, QB1–QB4, luật 4 nhánh theo thứ tự | Duyệt ngưỡng 85% / 0 lỗi nghiêm trọng | Thử luật với 5 kết quả giả định, mỗi kết quả rơi đúng 1 nhánh. **Commit `c45712e` trước khi có v1** |
 | Script chấm `tao_bang_diem.py` | Viết script exact match, regex, đếm câu, CF2 | | Đối chiếu với `cham_ket_qua.py` của đề: cùng độ chính xác từng trường. Đọc lại tay 5 dòng (A05, A12, A16, A17, A23), cả 5 đều đúng |
