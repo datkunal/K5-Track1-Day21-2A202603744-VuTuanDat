@@ -87,7 +87,7 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 ## Thông tin học viên
 
 - Họ và tên: Vũ Tuấn Đạt
-- Mã học viên: <!-- Điền -->
+- Mã học viên: 2A202603744
 - Bài đã chọn: **A** · Trợ lý đặt vé Nhà xe Đồng Hành
 - Công cụ và model dùng cho Chat App v1 và v2: Claude Opus 5.5, chạy qua Claude Code (mỗi phiên bản là một phiên App mới, cùng model), ngày chạy 08/12/2026. Giám khảo dùng cùng model, mỗi phiên bản một phiên mới. Chi tiết ở [AI_SUPPORT_LOG.md](ngay-21/AI_SUPPORT_LOG.md).
 
